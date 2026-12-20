@@ -1,15 +1,5 @@
 <div align="center">
 
-```
-███████╗███╗   ███╗██████╗ ███████╗██████╗
-██╔════╝████╗ ████║██╔══██╗██╔════╝██╔══██╗
-█████╗  ██╔████╔██║██████╔╝█████╗  ██████╔╝
-██╔══╝  ██║╚██╔╝██║██╔══██╗██╔══╝  ██╔══██╗
-███████╗██║ ╚═╝ ██║██████╔╝███████╗██║  ██║
-╚══════╝╚═╝     ╚═╝╚═════╝ ╚══════╝╚═╝  ╚═╝
-        F  ·  O  ·  R  ·  G  ·  E
-```
-
 # EmberForge
 
 ### An open-source coding agent that runs on free LLM tiers. <br> Claude Code–style workflow. $0/month.
@@ -18,9 +8,8 @@
 [![Python 3.10+](https://img.shields.io/badge/python-3.10+-blue.svg)](https://python.org)
 [![Tests](https://img.shields.io/badge/tests-169%20passing-brightgreen.svg)](tests/)
 [![Version](https://img.shields.io/badge/version-0.3.0-orange.svg)](pyproject.toml)
-[![PRs Welcome](https://img.shields.io/badge/PRs-welcome-ff69b4.svg)](#contributing)
 
-**[Quickstart](#-quickstart)** · **[How it works](#-how-it-works)** · **[Measured savings](#-token-savings-measured-not-estimated)** · **[Roadmap](#-roadmap)**
+**[Quickstart](#quickstart)** · **[How it works](#how-it-works)** · **[Measured savings](#token-savings-measured-not-estimated)** · **[Roadmap](#roadmap)**
 
 </div>
 
@@ -44,7 +33,7 @@ Added email + password validation to /signup, verified with tests.
 ⚡ groq · 5 steps · 6 tool calls · 8,214→612 tokens · 📝 api/routes.py
 ```
 
-## 🆚 Why EmberForge?
+## Why EmberForge?
 
 | | Claude Code | EmberForge |
 |---|---|---|
@@ -56,7 +45,7 @@ Added email + password validation to /signup, verified with tests.
 
 EmberForge is not a Claude Code clone with a different API key — it's a bet that **aggressive context engineering + smart routing across many free tiers** can deliver real agentic coding without a subscription. The token math below is how the bet gets paid.
 
-## ✨ What you get
+## What you get
 
 - 🤖 **A real agent loop** — explore → edit → run tests → repeat, with a step budget. Every file edit shows you a diff and asks first (`--yes` to skip). Destructive commands (`rm -rf /`, force-push) are hard-blocked.
 - 🔀 **Smart routing** — tasks are classified (regex heuristics, escalating to a local Ollama judge when unsure) and sent to the cheapest tier that can handle them. 429s honor `Retry-After`; failing providers cool down and auto-recover; refusals and truncated replies rotate silently.
@@ -65,12 +54,12 @@ EmberForge is not a Claude Code clone with a different API key — it's a bet th
 - 📈 **Self-improving** — repeated successful sessions of the same task type generate searchable, deduplicated SKILL.md files that feed future context.
 - 💬 **Two more modes** — `emberforge chat` (persistent REPL) and `emberforge run` (streamed one-shot Q&A with compressed repo context).
 
-## 🚀 Quickstart
+## Quickstart
 
 ```bash
 # install (PyPI release coming — from source for now)
-git clone https://github.com/Hanishsaini/forge.git emberforge
-cd emberforge && pip install -e .
+git clone https://github.com/Hanishsaini/Emberforge.git
+cd Emberforge && pip install -e .
 
 # configure — paste any free API keys you have (one is enough to start)
 emberforge init
@@ -93,7 +82,7 @@ emberforge chat
 | OpenRouter | [openrouter.ai/keys](https://openrouter.ai/keys) | smart_free | Auto-rotating free models |
 | Ollama | local — no key | local | Task classification, autocomplete |
 
-## ⚙️ How it works
+## How it works
 
 ```
 emberforge agent "fix the failing tests"
@@ -127,7 +116,7 @@ skills generated from repeated successes
 
 Models without native function calling fall back to a ReAct text protocol automatically — EmberForge detects the rejection at runtime and switches, mid-conversation.
 
-## 📊 Token savings (measured, not estimated)
+## Token savings (measured, not estimated)
 
 Every number below is produced by the real pipeline with exact tiktoken counts — no marketing math. Reproduce with `emberforge bench`.
 
@@ -144,7 +133,7 @@ Every number below is produced by the real pipeline with exact tiktoken counts �
 
 Full report: [benchmarks/RESULTS.md](benchmarks/RESULTS.md). Fun fact: the first run of this benchmark caught our own shell compressor doing **0%** on pytest output. We fixed it, then published the numbers. That's the standard here.
 
-## 🧰 Commands
+## Commands
 
 ```bash
 emberforge agent "task"     # THE HARNESS: explore, edit, test in a loop
@@ -202,7 +191,7 @@ tests/                  # 169 tests, incl. 22 agent-loop workflow scenarios
 ```
 </details>
 
-## 🗺️ Roadmap
+## Roadmap
 
 **Shipped:** agent mode with approval gates (v0.2) · measured benchmark (v0.2) · cooldown routing + streaming + router-as-judge (v0.3) · memory recall + skill dedupe (v0.3)
 
@@ -214,19 +203,19 @@ tests/                  # 169 tests, incl. 22 agent-loop workflow scenarios
 - [ ] BM25+RRF retrieval for codebase context
 - [ ] MCP server support
 
-## 🤝 Contributing
+## Contributing
 
 EmberForge exists so people who can't pay $20/month still get a real coding agent. If that mission speaks to you:
 
 - ⭐ **Star the repo** — it's genuinely how people find this
-- 🐛 [Open an issue](https://github.com/Hanishsaini/forge/issues) — bug reports with `emberforge status` output are gold
+- 🐛 [Open an issue](https://github.com/Hanishsaini/Emberforge/issues) — bug reports with `emberforge status` output are gold
 - 🔧 Pick anything on the roadmap — PRs welcome; every module has tests to copy from (`python -m pytest tests/ -q`)
 - 📣 Tell one person who's priced out of AI tooling
 
-## 🙏 Credits
+## Credits
 
 Built on ideas from [Headroom](https://github.com/headroomlabs-ai/headroom) (reversible compression), [LeanCTX](https://github.com/leanctx/leanctx) (signature reads), [Claw-Compactor](https://github.com/openclaw/claw-compactor) (fusion pipeline, simhash), [Hermes](https://github.com/NousResearch/hermes) (post-task skill generation), and AHE (ICLR 2026, agentic harness engineering).
 
-## 📄 License
+## License
 
 [MIT](LICENSE) — free, forever, like the tools it runs on. Built by [Hanish Saini](https://github.com/Hanishsaini).
